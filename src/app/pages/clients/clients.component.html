@@ -1,0 +1,41 @@
+<div class="clients-page">
+  <app-navbar />
+  
+  <main class="clients-main">
+    <!-- Page Header -->
+    <section class="hero-header">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <app-icon type="handshake" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            <span>OUR CLIENTS</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="line-1">Our Trusted</span>
+            <span class="line-2">Clients</span>
+          </h1>
+          <p class="hero-description">
+            Building partnerships with industry leaders across Singapore and beyond
+          </p>
+          <div class="hero-buttons">
+            <a routerLink="/contact" class="btn-primary">
+              <app-icon type="users" [size]="18" color="currentColor"></app-icon>
+              Become a Client
+            </a>
+            <a routerLink="/services" class="btn-secondary">
+              <app-icon type="service" [size]="18" color="currentColor"></app-icon>
+              View Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients Section -->
+    <app-clients-section />
+  </main>
+
+  <app-footer />
+</div>

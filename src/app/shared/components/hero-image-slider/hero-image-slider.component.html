@@ -1,0 +1,25 @@
+<div class="hero-slider" [class.mobile]="isMobile" #sliderElement>
+  <div class="slider-container">
+    @for (image of images; track image; let i = $index) {
+      <div 
+        class="image-wrapper"
+        [class.active]="isCurrent(i)"
+        [class.previous]="isPrevious(i)"
+        [class.animating]="isCurrent(i) && isAnimating()"
+      >
+        <div 
+          class="hero-image"
+          [style.background-image]="'url(' + image + ')'"
+        ></div>
+      </div>
+    }
+  </div>
+  
+  <!-- Overlay for text content -->
+  <div 
+    class="text-overlay"
+    [class.text-visible]="textVisible()"
+  >
+    <ng-content></ng-content>
+  </div>
+</div>

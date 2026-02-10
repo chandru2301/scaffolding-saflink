@@ -1,0 +1,16 @@
+<div class="logo-container" [class.text-logo]="!imageUrl" [class.image-logo]="imageUrl">
+  @if (imageUrl) {
+    <img 
+      [src]="imageUrl" 
+      [alt]="altText || 'Logo'" 
+      class="logo-image"
+      [style.width.px]="width"
+      [style.height.px]="height"
+    />
+  } @else {
+    <span class="logo-text" [style.font-size.px]="fontSize">
+      {{ logoText || 'Saflink' }}
+    </span>
+  }
+</div>
+

@@ -1,0 +1,119 @@
+<div class="certificates-page">
+  <app-navbar />
+  
+  <main class="certificates-main">
+    <!-- Page Header -->
+    <section class="hero-header">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <app-icon type="certificate" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            <span>CERTIFICATES & AWARDS</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="line-1">Excellence</span>
+            <span class="line-2">in</span>
+            <span class="line-3">Quality</span>
+          </h1>
+          <p class="hero-description">
+            Certified achievements showcasing our commitment to industry standards
+          </p>
+          <div class="hero-buttons">
+            <a href="#certificates-section" class="btn-primary" (click)="scrollToCertificatesSection(); $event.preventDefault()">
+              <app-icon type="eye" [size]="18" color="currentColor"></app-icon>
+              View All
+            </a>
+            <a routerLink="/about" class="btn-secondary">
+              <app-icon type="info" [size]="18" color="currentColor"></app-icon>
+              Learn More
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Category Tabs -->
+    <section class="category-section">
+      <div class="container">
+        <div class="category-tabs">
+          @for (category of categories(); track category.key) {
+            <button
+              class="category-tab"
+              [class.active]="selectedCategory() === category.key"
+              (click)="selectCategory(category.key)"
+            >
+              <div class="tab-content">
+                <span class="tab-emoji" aria-hidden="true">
+                  <app-icon type="certificate" [size]="20" color="var(--color-primary-orange)"></app-icon>
+                </span>
+                <div class="tab-info">
+                  <span class="tab-label">{{ category.label }}</span>
+                  <span class="tab-count">{{ category.count }}</span>
+                </div>
+              </div>
+              <div class="tab-indicator"></div>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Showcase -->
+    <section class="certificates-section" id="certificates-section">
+      <div class="container">
+        @if (isLoading()) {
+          <div class="loading-showcase">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading certificates...</p>
+          </div>
+        } @else if (filteredCertificates().length === 0) {
+          <div class="empty-showcase">
+            <div class="empty-animation">
+              <span class="empty-emoji" aria-hidden="true">
+                <app-icon type="clipboard" [size]="56" color="var(--color-primary-orange)"></app-icon>
+              </span>
+            </div>
+            <h3>No certificates available</h3>
+            <p>Check back soon for updates</p>
+          </div>
+        } @else {
+          <div class="certificates-showcase">
+            @for (certificate of filteredCertificates(); track certificate.id; let i = $index) {
+              <div class="certificate-item" [style.--delay]="i * 0.1 + 's'">
+                <div class="certificate-card">
+                  <div class="card-glow"></div>
+                  <div class="certificate-display">
+                    <iframe 
+                      [src]="getPdfUrl(certificate.filePath)"
+                      class="pdf-display"
+                      title="{{ certificate.title }}"
+                      frameborder="0">
+                    </iframe>
+                  </div>
+                  <div class="certificate-details">
+                    <div class="cert-badge" [class]="getTypeBadgeClass(certificate.type)">
+                      {{ certificate.type }}
+                    </div>
+                    <h3 class="cert-title">{{ certificate.title }}</h3>
+                    <p class="cert-issuer">{{ certificate.issuer }}</p>
+                    <div class="cert-date">
+                      <span class="date-icon" aria-hidden="true">
+                        <app-icon type="calendar" [size]="18" color="currentColor"></app-icon>
+                      </span>
+                      <span>{{ formatDate(certificate.issueDate) }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>
+

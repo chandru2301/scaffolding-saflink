@@ -1,0 +1,306 @@
+<div class="services-page">
+  <app-navbar />
+  
+  <main class="services-main">
+    <!-- Page Header -->
+    <section class="hero-header">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <app-icon type="service" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            <span>OUR SERVICES</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="line-1">Premium</span>
+            <span class="line-2">Scaffolding</span>
+            <span class="line-3">Solutions</span>
+          </h1>
+          <p class="hero-description">
+            Engineering excellence in access solutions with cutting-edge technology and unmatched safety standards
+          </p>
+          <div class="hero-buttons">
+            <a routerLink="/contact" class="btn-primary">
+              <app-icon type="clipboard" [size]="18" color="currentColor"></app-icon>
+              Get Quote
+            </a>
+            <a routerLink="/contact" class="btn-secondary">
+              <app-icon type="phone" [size]="18" color="currentColor"></app-icon>
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Showcase -->
+    <section class="services-showcase">
+      <div class="container">
+        <div class="showcase-header animate-on-scroll">
+          <span class="section-badge">
+            <app-icon type="bolt" [size]="16" color="#ffffff"></app-icon>
+            WHAT WE OFFER
+          </span>
+          <h2 class="section-title">Comprehensive Service Portfolio</h2>
+          <p class="section-description">
+            From concept to completion, we deliver world-class scaffolding solutions tailored to your project needs
+          </p>
+        </div>
+        
+        <div class="services-masonry">
+          <!-- Featured Service -->
+          <div class="service-card featured animate-on-scroll" style="--delay: 0.1s;">
+            <div class="card-glow"></div>
+            <div class="service-header">
+              <div class="service-icon">
+                <app-icon type="service" [size]="32" color="var(--color-primary-orange)"></app-icon>
+              </div>
+              <div class="service-badge">FLAGSHIP</div>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Advanced Scaffolding Systems</h3>
+              <p class="service-description">
+                State-of-the-art modular scaffolding with intelligent design and superior safety features
+              </p>
+              <div class="service-highlights">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <app-icon type="check" [size]="14" color="currentColor"></app-icon>
+                  </div>
+                  <span>Tubular Design</span>
+                </div>
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <app-icon type="check" [size]="14" color="currentColor"></app-icon>
+                  </div>
+                  <span>Quick Assembly</span>
+                </div>
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <app-icon type="check" [size]="14" color="currentColor"></app-icon>
+                  </div>
+                  <span>Maximum Safety</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Cards Grid -->
+          <div class="service-card animate-on-scroll" style="--delay: 0.2s;">
+            <div class="service-icon-bg">
+              <app-icon type="building" [size]="24" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <h3 class="service-title">Industrial Access</h3>
+            <p class="service-description">Specialized access solutions for complex industrial environments</p>
+            <div class="service-features">
+              <span class="feature-tag">Oil & Gas</span>
+              <span class="feature-tag">Chemical Plants</span>
+              <span class="feature-tag">Power Plants</span>
+            </div>
+          </div>
+
+        
+
+          <div class="service-card animate-on-scroll" style="--delay: 0.4s;">
+            <div class="service-icon-bg">
+              <app-icon type="bolt" [size]="24" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <h3 class="service-title">Mast Climbers</h3>
+            <p class="service-description">Advanced elevation systems for high-rise construction projects</p>
+            <div class="service-features">
+              <span class="feature-tag">High Capacity</span>
+              <span class="feature-tag">Flexible</span>
+              <span class="feature-tag">Efficient</span>
+            </div>
+          </div>
+
+          <div class="service-card animate-on-scroll" style="--delay: 0.5s;">
+            <div class="service-icon-bg">
+              <app-icon type="certificate" [size]="24" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <h3 class="service-title">Clean Room Systems</h3>
+            <p class="service-description">Contamination-free scaffolding for pharmaceutical and semiconductor facilities</p>
+            <div class="service-features">
+              <span class="feature-tag">Sterile</span>
+              <span class="feature-tag">Compliant</span>
+              <span class="feature-tag">Precision</span>
+            </div>
+          </div>
+
+          <div class="service-card animate-on-scroll" style="--delay: 0.6s;">
+            <div class="service-icon-bg">
+              <app-icon type="store" [size]="24" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <h3 class="service-title">Temporary Structures</h3>
+            <p class="service-description">Versatile temporary solutions for events and construction needs</p>
+            <div class="service-features">
+              <span class="feature-tag">Adaptable</span>
+              <span class="feature-tag">Quick Setup</span>
+              <span class="feature-tag">Reliable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">
+            <app-icon type="target" [size]="16" color="#ffffff"></app-icon>
+            OUR PROCESS
+          </span>
+          <h2 class="section-title">How We Deliver Excellence</h2>
+        </div>
+        
+        <div class="process-timeline">
+          <div class="timeline-line"></div>
+          
+          <div class="process-step animate-on-scroll" style="--delay: 0.1s;">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h3 class="step-title">Consultation & Planning</h3>
+              <p class="step-description">Detailed site analysis and custom solution design</p>
+            </div>
+            <div class="step-visual">
+              <div class="step-icon">
+                <app-icon type="clipboard" [size]="20" color="var(--color-primary-orange)"></app-icon>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step animate-on-scroll" style="--delay: 0.2s;">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h3 class="step-title">Engineering & Design</h3>
+              <p class="step-description">3D modeling and structural calculations for optimal safety</p>
+            </div>
+            <div class="step-visual">
+              <div class="step-icon">
+                <app-icon type="service" [size]="20" color="var(--color-primary-orange)"></app-icon>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step animate-on-scroll" style="--delay: 0.3s;">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h3 class="step-title">Installation & Setup</h3>
+              <p class="step-description">Professional installation by certified technicians</p>
+            </div>
+            <div class="step-visual">
+              <div class="step-icon">
+                <app-icon type="bolt" [size]="20" color="var(--color-primary-orange)"></app-icon>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step animate-on-scroll" style="--delay: 0.4s;">
+            <div class="step-number">04</div>
+            <div class="step-content">
+              <h3 class="step-title">Support & Maintenance</h3>
+              <p class="step-description">Ongoing support and regular safety inspections</p>
+            </div>
+            <div class="step-visual">
+              <div class="step-icon">
+                <app-icon type="shield" [size]="20" color="var(--color-primary-orange)"></app-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries-section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">
+            <app-icon type="building" [size]="16" color="#ffffff"></app-icon>
+            INDUSTRIES
+          </span>
+          <h2 class="section-title">Sectors We Serve</h2>
+        </div>
+        
+        <div class="industries-carousel">
+          <div class="industry-card animate-on-scroll" style="--delay: 0.1s;">
+            <div class="industry-bg" style="background-image: url('/assets/bg/manpower/oil-gas.jpg')"></div>
+            <div class="industry-overlay"></div>
+            <div class="industry-content">
+              <div class="industry-icon">
+                <app-icon type="service" [size]="28" color="#ffffff"></app-icon>
+              </div>
+              <h3 class="industry-title">Oil & Gas</h3>
+              <p class="industry-description">Specialized solutions for petroleum industry</p>
+            </div>
+          </div>
+
+          <div class="industry-card animate-on-scroll" style="--delay: 0.2s;">
+            <div class="industry-bg" style="background-image: url('/assets/bg/manpower/pharmaceutical.jpg')"></div>
+            <div class="industry-overlay"></div>
+            <div class="industry-content">
+              <div class="industry-icon">
+                <app-icon type="certificate" [size]="28" color="#ffffff"></app-icon>
+              </div>
+              <h3 class="industry-title">Pharmaceuticals</h3>
+              <p class="industry-description">Clean room compliant systems</p>
+            </div>
+          </div>
+
+          <div class="industry-card animate-on-scroll" style="--delay: 0.3s;">
+            <div class="industry-bg" style="background-image: url('/assets/bg/manpower/construction.jpg')"></div>
+            <div class="industry-overlay"></div>
+            <div class="industry-content">
+              <div class="industry-icon">
+                <app-icon type="building" [size]="28" color="#ffffff"></app-icon>
+              </div>
+              <h3 class="industry-title">Construction</h3>
+              <p class="industry-description">Commercial & residential projects</p>
+            </div>
+          </div>
+
+          <div class="industry-card animate-on-scroll" style="--delay: 0.4s;">
+            <div class="industry-bg" style="background-image: url('/assets/bg/manpower/maintenance.jpg')"></div>
+            <div class="industry-overlay"></div>
+            <div class="industry-content">
+              <div class="industry-icon">
+                <app-icon type="bolt" [size]="28" color="#ffffff"></app-icon>
+              </div>
+              <h3 class="industry-title">Industrial</h3>
+              <p class="industry-description">Heavy industry maintenance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-bg"></div>
+      <div class="container">
+        <div class="cta-content animate-on-scroll">
+          <h2 class="cta-title">
+            <app-icon type="bolt" [size]="36" color="var(--color-primary-orange)"></app-icon>
+            Ready to Start Your Project?
+          </h2>
+          <p class="cta-description">Get a free consultation and quote for your scaffolding needs</p>
+          <div class="cta-buttons">
+            <a routerLink="/contact" class="btn-primary">
+              <app-icon type="clipboard" [size]="18" color="currentColor"></app-icon>
+              Get Quote
+            </a>
+            <a routerLink="/contact" class="btn-secondary">
+              <app-icon type="phone" [size]="18" color="currentColor"></app-icon>
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>
+

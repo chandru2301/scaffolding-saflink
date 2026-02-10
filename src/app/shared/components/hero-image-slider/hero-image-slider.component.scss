@@ -1,0 +1,178 @@
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000;
+  margin-top: 0;
+
+  @media (max-width: 768px) {
+    height: 85vh;
+    min-height: 500px;
+  }
+
+  @media (max-width: 480px) {
+    height: 75vh;
+    min-height: 400px;
+  }
+}
+
+.slider-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transform: translateX(100%);
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Active image (current visible image) - not animating
+  &.active:not(.animating) {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    transform: translateX(0);
+    transition: none;
+  }
+
+  // Previous image sliding out to the left
+  &.previous {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+    transform: translateX(-100%);
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // New image sliding in from the right
+  &.active.animating {
+    opacity: 1;
+    visibility: visible;
+    z-index: 3;
+    transform: translateX(0);
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // Hidden images waiting to slide in
+  &:not(.active):not(.previous) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: none;
+  }
+}
+
+/* ============================================
+   Desktop & Mobile: Simple Slide Animation
+   ============================================ */
+.hero-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   Dark Gradient Overlay for Text Readability
+   ============================================ */
+.hero-slider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ============================================
+   Text Overlay with Sync Animation
+   ============================================ */
+.text-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+
+  // Text starts hidden
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.7s ease 0.4s,
+              transform 0.7s ease 0.4s;
+
+  &.text-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  // Ensure text content is clickable
+  > * {
+    pointer-events: auto;
+  }
+}
+
+/* Performance optimizations */
+.hero-image {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.image-wrapper {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .image-wrapper,
+  .text-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .image-wrapper.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .text-overlay.text-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

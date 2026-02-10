@@ -1,0 +1,35 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  .logo-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 480px) {
+    img {
+      max-width: 100px;
+    }
+  }
+}
+
+.logo-text {
+  font-weight: 700;
+  color: var(--color-primary-blue);
+  letter-spacing: -0.5px;
+}
+
+.logo-image {
+  object-fit: contain;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+

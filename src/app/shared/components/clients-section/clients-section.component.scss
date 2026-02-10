@@ -1,0 +1,298 @@
+.clients-section {
+  padding: 4rem 0;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    padding: 3rem 0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 2.5rem 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 1rem;
+  }
+}
+
+.clients-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  @media (max-width: 768px) {
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.clients-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: -0.02em;
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
+}
+
+.clients-subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.6;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.9375rem;
+  }
+}
+
+// Desktop: Two-Row Infinite Marquee
+.clients-marquee-container {
+  display: none;
+  width: 100%;
+  position: relative;
+  padding: 1.5rem 0;
+  overflow: hidden;
+
+  @media (min-width: 769px) {
+    display: block;
+  }
+
+}
+
+.clients-marquee {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 1rem 0;
+  margin: 0.25rem 0;
+
+  &:first-child {
+    padding-top: 0.5rem;
+    margin-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+  }
+
+  @media (max-width: 480px) {
+    padding: 0.75rem 0;
+
+    &::before,
+    &::after {
+      width: 40px;
+    }
+  }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  width: max-content;
+  will-change: transform;
+  flex-shrink: 0;
+
+  &.animate {
+    animation-duration: 45s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+  }
+
+  &.track-left-to-right.animate {
+    animation-name: marqueeLeftToRight;
+  }
+
+  &.track-right-to-left.animate {
+    animation-name: marqueeRightToLeft;
+  }
+
+  @keyframes marqueeLeftToRight {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marqueeRightToLeft {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+// Mobile: Grid Layout
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 1rem 0;
+
+  @media (min-width: 769px) {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.client-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  height: 120px;
+  min-width: 180px;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  @media (max-width: 768px) {
+    height: 100px;
+    padding: 1rem 1.5rem;
+    min-width: 150px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 480px) {
+    height: 90px;
+    padding: 0.875rem 1.25rem;
+    min-width: 130px;
+    border-radius: 8px;
+  }
+
+}
+
+.client-logo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  min-width: 140px;
+  object-fit: contain;
+  filter: grayscale(0%) brightness(1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+
+  @media (max-width: 768px) {
+    min-width: 120px;
+    filter: grayscale(0%) brightness(1);
+    opacity: 1;
+  }
+
+  @media (max-width: 480px) {
+    min-width: 100px;
+  }
+
+  // Fade in animation when section enters viewport
+  .clients-section:has(.marquee-track.animate) &,
+  .clients-grid & {
+    animation: fadeInUp 0.6s ease-out forwards;
+    animation-delay: calc(var(--index, 0) * 0.03s);
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Accessibility
+.client-logo-wrapper:focus-visible {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}
+
+// Print styles
+@media print {
+  .clients-marquee {
+    display: none;
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .client-logo {
+    filter: grayscale(0%);
+  }
+}
+

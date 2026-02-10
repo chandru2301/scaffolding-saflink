@@ -1,0 +1,73 @@
+<nav class="saas-navbar">
+  <div class="navbar-floating-container">
+    <!-- Left: Logo + Motto -->
+    <div class="navbar-left">
+      <a routerLink="/" class="brand-logo" (click)="isMobileMenuOpen = false; openDropdown.set(null)">
+        <app-logo 
+          [logoText]="logoText"
+          [imageUrl]="logoImageUrl"
+          [altText]="logoAltText"
+          [width]="120"
+          [height]="40"
+        />
+      </a>
+      <div class="company-motto">
+        <span class="motto-line">"I CAN</span>
+        <span class="motto-line">PREVENT FALLS"</span>
+      </div>
+    </div>
+
+    <!-- Center: Menu Items -->
+    <div class="navbar-center">
+      <ul class="navbar-menu">
+        <li class="navbar-item">
+          <a routerLink="/" class="navbar-link" [class.active]="isHomeActive()" (click)="openDropdown.set(null)">Home</a>
+        </li>
+        <li class="navbar-item">
+          <a routerLink="/about" class="navbar-link" [class.active]="isRouteActive('/about')" (click)="openDropdown.set(null)">About</a>
+        </li>
+        <li class="navbar-item">
+          <a routerLink="/services" class="navbar-link" [class.active]="isRouteActive('/services')" (click)="openDropdown.set(null)">Services</a>
+        </li>
+        <li class="navbar-item">
+          <a routerLink="/clients" class="navbar-link" [class.active]="isRouteActive('/clients')" (click)="openDropdown.set(null)">Clients</a>
+        </li>
+        <li class="navbar-item">
+          <a routerLink="/projects" class="navbar-link" [class.active]="isRouteActive('/projects')" (click)="openDropdown.set(null)">Projects</a>
+        </li>
+        <li class="navbar-item">
+          <a routerLink="/certificates" class="navbar-link" [class.active]="isRouteActive('/certificates')" (click)="openDropdown.set(null)">Certificates</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: Contact + CTA -->
+    <div class="navbar-right">
+      <a routerLink="/contact" class="signin-link" [class.active]="isRouteActive('/contact')" (click)="openDropdown.set(null)">Contact</a>
+      <a routerLink="/contact" class="cta-button" (click)="isMobileMenuOpen = false; openDropdown.set(null)">
+        Get Quote
+      </a>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.active]="isMobileMenuOpen">
+    <ul class="mobile-menu-items">
+      <li><a routerLink="/" class="mobile-link" [class.active]="isHomeActive()" (click)="toggleMobileMenu()">Home</a></li>
+      <li><a routerLink="/about" class="mobile-link" [class.active]="isRouteActive('/about')" (click)="toggleMobileMenu()">About</a></li>
+      <li><a routerLink="/services" class="mobile-link" [class.active]="isRouteActive('/services')" (click)="toggleMobileMenu()">Services</a></li>
+      <li><a routerLink="/clients" class="mobile-link" [class.active]="isRouteActive('/clients')" (click)="toggleMobileMenu()">Clients</a></li>
+      <li><a routerLink="/projects" class="mobile-link" [class.active]="isRouteActive('/projects')" (click)="toggleMobileMenu()">Projects</a></li>
+      <li><a routerLink="/certificates" class="mobile-link" [class.active]="isRouteActive('/certificates')" (click)="toggleMobileMenu()">Certificates</a></li>
+      <li><a routerLink="/contact" class="mobile-link" [class.active]="isRouteActive('/contact')" (click)="toggleMobileMenu()">Contact</a></li>
+      <li><a routerLink="/contact" class="mobile-cta" (click)="toggleMobileMenu()">Get Quote</a></li>
+    </ul>
+  </div>
+</nav>

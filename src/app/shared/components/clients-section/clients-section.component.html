@@ -1,0 +1,82 @@
+<section class="clients-section" #marqueeContainer>
+  <div class="container">
+    <div class="clients-header">
+      <h2 class="clients-title">
+        <app-icon type="handshake" [size]="32" color="var(--color-primary-orange)"></app-icon>
+        Trusted by {{ getClientCount() }}+ Clients
+      </h2>
+      <p class="clients-subtitle">Leading organizations trust Saflink for their access solutions</p>
+    </div>
+
+    <!-- Desktop: Three-Row Infinite Marquee -->
+    <div class="clients-marquee-container">
+      <!-- Row 1: Left to Right -->
+      <div class="clients-marquee marquee-row-1">
+        <div class="marquee-track track-left-to-right" [class.animate]="isInViewport()">
+          @for (client of getFirstRowClients(); track client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+          @for (client of getFirstRowClients(); track 'dup1-' + client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i + getFirstRowClients().length">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 2: Right to Left -->
+      <div class="clients-marquee marquee-row-2">
+        <div class="marquee-track track-right-to-left" [class.animate]="isInViewport()">
+          @for (client of getSecondRowClients(); track client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+          @for (client of getSecondRowClients(); track 'dup2-' + client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i + getSecondRowClients().length">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 3: Left to Right -->
+      <div class="clients-marquee marquee-row-3">
+        <div class="marquee-track track-left-to-right" [class.animate]="isInViewport()">
+          @for (client of getThirdRowClients(); track client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+          @for (client of getThirdRowClients(); track 'dup3-' + client.id; let i = $index) {
+            <div class="client-logo-wrapper" [attr.data-client-name]="client.name" [style.--index]="i + getThirdRowClients().length">
+              <img [src]="client.logoPath" [alt]="client.altText" class="client-logo" loading="lazy" [title]="client.name" />
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile: Grid Layout -->
+    <div class="clients-grid">
+      @for (client of clients(); track client.id; let i = $index) {
+        <div 
+          class="client-logo-wrapper"
+          [attr.data-client-name]="client.name"
+          [style.--index]="i"
+        >
+          <img
+            [src]="client.logoPath"
+            [alt]="client.altText"
+            class="client-logo"
+            loading="lazy"
+            [title]="client.name"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+

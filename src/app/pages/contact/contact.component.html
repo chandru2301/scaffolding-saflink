@@ -1,0 +1,281 @@
+<div class="contact-page">
+  <app-navbar />
+
+  <main class="contact-main">
+    <!-- Page Header -->
+    <section class="hero-header">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-decorative-icons">
+        <app-icon type="phone" [size]="40" color="rgba(255,255,255,0.08)"></app-icon>
+        <app-icon type="email" [size]="48" color="rgba(255,255,255,0.06)"></app-icon>
+        <app-icon type="location" [size]="36" color="rgba(255,255,255,0.07)"></app-icon>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <app-icon type="target" [size]="16" color="var(--color-primary-orange)"></app-icon>
+            <span>CONTACT US</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="line-1">Get</span>
+            <span class="line-2">in</span>
+            <span class="line-3">Touch</span>
+          </h1>
+          <p class="hero-description">
+            Ready to discuss your scaffolding needs? We're here to help with expert solutions
+          </p>
+          <div class="hero-buttons">
+            <a href="#form-section" class="btn-primary" (click)="scrollToFormSection(); $event.preventDefault()">
+              <app-icon type="email" [size]="18" color="currentColor"></app-icon>
+              <span>Send Message</span>
+            </a>
+            <a [href]="getTelUrl()" class="btn-secondary">
+              <app-icon type="phone" [size]="18" color="var(--color-primary-orange)"></app-icon>
+              <span>Call Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="form-section" class="form-section">
+      <div class="container">
+        <div class="form-layout">
+          <!-- Left Side - Contact Info & Features -->
+          <div class="form-left">
+            <div class="contact-features">
+              <div class="feature-item animate-on-scroll" style="--delay: 0.1s;">
+                <div class="feature-icon">
+                  <app-icon type="bolt" [size]="22" color="currentColor" aria-hidden="true"></app-icon>
+                </div>
+                <div class="feature-content">
+                  <h4>Quick Response</h4>
+                  <p>We respond within 24 hours</p>
+                </div>
+              </div>
+              
+              <div class="feature-item animate-on-scroll" style="--delay: 0.2s;">
+                <div class="feature-icon">
+                  <app-icon type="target" [size]="22" color="currentColor" aria-hidden="true"></app-icon>
+                </div>
+                <div class="feature-content">
+                  <h4>Expert Consultation</h4>
+                  <p>Professional scaffolding advice</p>
+                </div>
+              </div>
+              
+              <div class="feature-item animate-on-scroll" style="--delay: 0.3s;">
+                <div class="feature-icon">
+                  <app-icon type="clipboard" [size]="22" color="currentColor" aria-hidden="true"></app-icon>
+                </div>
+                <div class="feature-content">
+                  <h4>Free Quotation</h4>
+                  <p>Detailed project estimates</p>
+                </div>
+              </div>
+              
+              <div class="feature-item animate-on-scroll" style="--delay: 0.4s;">
+                <div class="feature-icon">
+                  <app-icon type="shield" [size]="22" color="currentColor" aria-hidden="true"></app-icon>
+                </div>
+                <div class="feature-content">
+                  <h4>Safety Certified</h4>
+                  <p>Fully licensed & insured</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Contact Numbers -->
+            <div class="contact-numbers animate-on-scroll" style="--delay: 0.5s;">
+              <h3 class="contact-numbers-title">
+                <app-icon type="phone" [size]="22" color="var(--color-primary-orange)"></app-icon>
+                Call Us Directly
+              </h3>
+              <div class="numbers-grid">
+                <a [href]="getTelUrl()" class="number-item">
+                  <span class="number-icon" aria-hidden="true">
+                    <app-icon type="phone" [size]="18" color="currentColor"></app-icon>
+                  </span>
+                  <span class="number-text">{{ contactPhone }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Side - Form -->
+          <div class="form-right">
+            <div class="section-header animate-on-scroll">
+              <span class="section-badge">
+                <app-icon type="clipboard" [size]="16" color="currentColor"></app-icon>
+                SEND MESSAGE
+              </span>
+              <h2 class="section-title">Tell Us About Your Project</h2>
+              <p class="section-description">
+                Fill out the form and we'll get back to you within 24 hours
+              </p>
+            </div>
+
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form animate-on-scroll" style="--delay: 0.2s;">
+              <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">
+                  <app-icon type="users" [size]="16" color="var(--color-primary-orange)"></app-icon>
+                  Name *
+                </label>
+                  <input
+                    type="text"
+                    id="name"
+                    formControlName="name"
+                    class="form-input"
+                    [class.invalid]="isFieldInvalid('name')"
+                    placeholder="Your full name"
+                  />
+                  @if (getFieldError('name')) {
+                    <span class="form-error">{{ getFieldError('name') }}</span>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">
+                    <app-icon type="email" [size]="16" color="var(--color-primary-orange)"></app-icon>
+                    Email *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    formControlName="email"
+                    class="form-input"
+                    [class.invalid]="isFieldInvalid('email')"
+                    placeholder="your.email@example.com"
+                  />
+                  @if (getFieldError('email')) {
+                    <span class="form-error">{{ getFieldError('email') }}</span>
+                  }
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">
+                  <app-icon type="phone" [size]="16" color="var(--color-primary-orange)"></app-icon>
+                  Phone (Optional)
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  formControlName="phone"
+                  class="form-input"
+                  placeholder="+65 XXXX XXXX"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">
+                  <app-icon type="clipboard" [size]="16" color="var(--color-primary-orange)"></app-icon>
+                  Message *
+                </label>
+                <textarea
+                  id="message"
+                  formControlName="message"
+                  class="form-input form-textarea"
+                  [class.invalid]="isFieldInvalid('message')"
+                  placeholder="Tell us about your project requirements..."
+                  rows="5"
+                ></textarea>
+                @if (getFieldError('message')) {
+                  <span class="form-error">{{ getFieldError('message') }}</span>
+                }
+              </div>
+
+              @if (submitSuccess()) {
+                <div class="form-message success">
+                  <span class="message-icon" aria-hidden="true">
+                    <app-icon type="check" [size]="18" color="currentColor"></app-icon>
+                  </span>
+                  <span>Message sent successfully! We'll get back to you soon.</span>
+                </div>
+              }
+
+              @if (submitError()) {
+                <div class="form-message error">
+                  <span class="message-icon" aria-hidden="true">
+                    <app-icon type="close" [size]="18" color="currentColor"></app-icon>
+                  </span>
+                  <span>{{ submitError() }}</span>
+                </div>
+              }
+
+              <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="isSubmitting()"
+              >
+                @if (isSubmitting()) {
+                  <span>Sending...</span>
+                } @else {
+                  <app-icon type="arrow-right" [size]="18" color="currentColor"></app-icon>
+                  <span>Send Message</span>
+                }
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <div class="container">
+        <div class="locations-grid">
+          <div class="location-block animate-on-scroll">
+            <div class="location-header">
+              <h3 class="location-title">
+                <app-icon type="building" [size]="24" color="var(--color-primary-orange)"></app-icon>
+                Head Office
+              </h3>
+              <p class="location-address">280 Woodlands Ind Park E5, #03-43, Singapore 757322</p>
+            </div>
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.6708!2d103.6951!3d1.4441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da13d1b1c5c5c5%3A0x1234567890abcdef!2s280%20Woodlands%20Industrial%20Park%20E5%2C%20Singapore%20757322!5e0!3m2!1sen!2ssg!4v1234567890123!5m2!1sen!2ssg"
+                width="100%"
+                height="350"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Saflink Head Office - 280 Woodlands Ind Park E5, Singapore 757322"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="location-block animate-on-scroll" style="--delay: 0.2s;">
+            <div class="location-header">
+              <h3 class="location-title">
+                <app-icon type="store" [size]="24" color="var(--color-primary-orange)"></app-icon>
+                Store Location
+              </h3>
+              <p class="location-address">2 Joo Koon Rd, Singapore 628966</p>
+            </div>
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8234!2d103.6789!3d1.3234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da0e1234567890%3A0xabcdef1234567890!2s2%20Joo%20Koon%20Rd%2C%20Singapore%20628966!5e0!3m2!1sen!2ssg!4v1234567890123!5m2!1sen!2ssg"
+                width="100%"
+                height="350"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Saflink Store - 2 Joo Koon Rd, Singapore 628966"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>
+

@@ -1,0 +1,187 @@
+<div class="home-page">
+  <app-navbar />
+  
+  <main class="home-main">
+    <!-- Modern SaaS Hero Section -->
+    <section class="saas-hero">
+      <div class="hero-background">
+        <div class="hero-decorative-icons">
+          <app-icon type="shield" [size]="48" color="rgba(255,255,255,0.06)"></app-icon>
+          <app-icon type="certificate" [size]="64" color="rgba(255,255,255,0.05)"></app-icon>
+          <app-icon type="service" [size]="40" color="rgba(255,255,255,0.04)"></app-icon>
+        </div>
+      </div>
+      
+      <div class="hero-content">
+        <div class="hero-badge animate-on-scroll">
+          <app-icon type="shield" [size]="20" color="var(--color-primary-orange)"></app-icon>
+          <span>MOM Approved · ISO Certified</span>
+        </div>
+        <div class="hero-text">
+          <h1 class="hero-headline">
+            MOM-Approved Certified Scaffolding Services in Singapore
+          </h1>
+          <p class="hero-subtitle">
+            Zero-accident access solutions for commercial & industrial projects
+          </p>
+        </div>
+        
+        <div class="hero-cta">
+          <div class="hero-cta-buttons">
+            <a routerLink="/contact" class="hero-cta-button btn-primary-cta">
+              <span>Get Instant Quote</span>
+              <app-icon type="arrow-right" [size]="18" color="currentColor"></app-icon>
+            </a>
+          </div>
+        </div>
+        
+        <div class="trusted-by">
+          <p class="trusted-text">
+            <app-icon type="handshake" [size]="20" color="rgba(255,255,255,0.8)"></app-icon>
+            Trusted by leading companies
+          </p>
+          <div class="company-logos">
+            <app-icon type="building" [size]="32" color="rgba(255,255,255,0.4)"></app-icon>
+            <app-icon type="service" [size]="32" color="rgba(255,255,255,0.4)"></app-icon>
+            <app-icon type="certificate" [size]="32" color="rgba(255,255,255,0.4)"></app-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Saflink Section -->
+    <section class="section why-choose-section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">
+            <app-icon type="star" [size]="32" color="var(--color-primary-blue)"></app-icon>
+            Why Choose Saflink
+          </h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card animate-on-scroll" style="--delay: 0.1s;">
+            <div class="feature-icon">
+              <app-icon type="certificate" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">MOM Approved Scaffold Contractor (ASC)</h3>
+          </div>
+          <div class="feature-card animate-on-scroll" style="--delay: 0.2s;">
+            <div class="feature-icon">
+              <app-icon type="shield" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">Strong safety culture & compliance-driven operations</h3>
+          </div>
+          <div class="feature-card animate-on-scroll" style="--delay: 0.3s;">
+            <div class="feature-icon">
+              <app-icon type="users" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">Skilled and highly trained workforce</h3>
+          </div>
+          <div class="feature-card animate-on-scroll" style="--delay: 0.4s;">
+            <div class="feature-icon">
+              <app-icon type="target" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">Proven track record across complex industrial projects</h3>
+          </div>
+          <div class="feature-card animate-on-scroll" style="--delay: 0.5s;">
+            <div class="feature-icon">
+              <app-icon type="bolt" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">Competitive pricing with quality workmanship</h3>
+          </div>
+          <div class="feature-card animate-on-scroll" style="--delay: 0.6s;">
+            <div class="feature-icon">
+              <app-icon type="calendar" [size]="24" color="#ffffff"></app-icon>
+            </div>
+            <h3 class="feature-title">Reliable delivery aligned with project milestones</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section statistics-section">
+      <div class="container">
+        <div class="statistics-grid">
+          <div class="statistic-card animate-on-scroll" style="--delay: 0.1s;">
+            <div class="statistic-icon">
+              <app-icon type="users" [size]="48" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="statistic-number counting-number" data-target="200">
+              <span class="counter">0</span>
+            </div>
+            <div class="statistic-label">Manpower</div>
+          </div>
+          <div class="statistic-card animate-on-scroll" style="--delay: 0.2s;">
+            <div class="statistic-icon">
+              <app-icon type="handshake" [size]="48" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="statistic-number counting-number" data-target="100">
+              <span class="counter">0</span>
+            </div>
+            <div class="statistic-label">Clients</div>
+          </div>
+          <div class="statistic-card animate-on-scroll" style="--delay: 0.3s;">
+            <div class="statistic-icon">
+              <app-icon type="target" [size]="48" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="statistic-number counting-number" data-target="300">
+              <span class="counter">0</span>
+            </div>
+            <div class="statistic-label">Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <div class="cta-badge">
+            <app-icon type="bolt" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            Ready to Build?
+          </div>
+          <h2 class="cta-title">Looking for a Safe & Reliable Access Solution?</h2>
+          <p class="cta-description">
+            Partner with Saflink for engineered access solutions delivered with confidence, compliance, and care.
+          </p>
+          <div class="cta-actions">
+            <button class="btn-primary btn-cta" (click)="handleContactUs()">
+              <span>Contact Us</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="btn-secondary btn-quote" (click)="handleGetQuote()">
+              <app-icon type="clipboard" [size]="18" color="currentColor"></app-icon>
+              Get Free Quote
+            </button>
+          </div>
+          <div class="cta-features">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <app-icon type="calendar" [size]="18" color="var(--color-primary-orange)"></app-icon>
+              </div>
+              <span>Free Consultation</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <app-icon type="phone" [size]="18" color="var(--color-primary-orange)"></app-icon>
+              </div>
+              <span>24/7 Support</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <app-icon type="certificate" [size]="18" color="var(--color-primary-orange)"></app-icon>
+              </div>
+              <span>ISO Certified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>

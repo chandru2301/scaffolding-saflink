@@ -1,0 +1,118 @@
+<footer class="footer">
+  <div class="footer-background">
+    <div class="footer-pattern"></div>
+    <div class="footer-gradient"></div>
+  </div>
+  
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Company Info -->
+      <div class="footer-section animate-footer" style="--delay: 0.1s;">
+        <div class="footer-logo">
+          <app-logo
+            logoText="Saflink"
+            imageUrl="/assets/saflink.png"
+            altText="Saflink Group Logo"
+            [width]="120"
+            [height]="40"
+          />
+        </div>
+        <div class="motto-text animate-motto">
+          <span class="motto-highlight">I CAN</span>
+          <span class="motto-main">PREVENT FALLS</span>
+        </div>
+        <div class="footer-stats">
+          <div class="stat-item">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section animate-footer" style="--delay: 0.2s;">
+        <h3 class="footer-title">
+          <app-icon type="service" [size]="20" color="var(--color-primary-orange)"></app-icon>
+          Quick Links
+        </h3>
+        <ul class="footer-links">
+          <li><a routerLink="/" class="footer-link">Home</a></li>
+          <li><a routerLink="/about" class="footer-link">About</a></li>
+          <li><a routerLink="/services" class="footer-link">Services</a></li>
+          <li><a routerLink="/projects" class="footer-link">Projects</a></li>
+          <li><a routerLink="/contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-section animate-footer" style="--delay: 0.3s;">
+        <h3 class="footer-title">
+          <app-icon type="service" [size]="20" color="var(--color-primary-orange)"></app-icon>
+          Our Services
+        </h3>
+        <ul class="footer-links">
+          <li><a routerLink="/services" class="footer-link">Scaffolding Services</a></li>
+          <li><a routerLink="/services" class="footer-link">Formwork Solutions</a></li>
+          <li><a routerLink="/services" class="footer-link">Mast Climber Systems</a></li>
+          <li><a routerLink="/services" class="footer-link">Elevated Platforms</a></li>
+          <li><a routerLink="/services" class="footer-link">Temporary Decking Works</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-section animate-footer" style="--delay: 0.4s;">
+        <h3 class="footer-title">
+          <app-icon type="phone" [size]="20" color="var(--color-primary-orange)"></app-icon>
+          Contact Us
+        </h3>
+        <ul class="footer-contact">
+          <li class="contact-item">
+            <div class="contact-icon">
+              <app-icon type="phone" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="contact-info">
+              <a href="tel:+6564649020" class="footer-link">+65 6464 9020</a>
+              <span class="contact-label">Call us anytime</span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-icon">
+              <app-icon type="email" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="contact-info">
+              <a href="mailto:admin&#64;saflink.net" class="footer-link">admin&#64;saflink.net</a>
+              <span class="contact-label">Send us an email</span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-icon">
+              <app-icon type="location" [size]="18" color="var(--color-primary-orange)"></app-icon>
+            </div>
+            <div class="contact-info">
+              <span class="footer-text">Singapore</span>
+              <span class="contact-label">Our location</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom animate-footer" style="--delay: 0.5s;">
+      <div class="footer-bottom-content">
+        <p class="footer-copyright">
+          &copy; {{ currentYear }} Saflink Group. All rights reserved.
+        </p>
+        <div class="footer-certifications">
+          <span class="certification-badge">Safety First</span>
+          <span class="certification-badge">ISO Certified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
