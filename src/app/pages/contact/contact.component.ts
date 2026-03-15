@@ -4,6 +4,8 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { ContactService } from '../../shared/services/contact.service';
+
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -19,6 +21,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 })
 export class ContactComponent implements OnInit, OnDestroy, AfterViewInit {
   private fb = inject(FormBuilder);
+  private contactService = inject(ContactService);
   private observer!: IntersectionObserver;
 
   contactForm!: FormGroup;
@@ -113,24 +116,21 @@ export class ContactComponent implements OnInit, OnDestroy, AfterViewInit {
     this.submitError.set(null);
     this.submitSuccess.set(false);
 
-    const formData = this.contactForm.value;
-    const subject = encodeURIComponent(`Contact Form: ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Phone: ${formData.phone || 'Not provided'}\n\n` +
-      `Message:\n${formData.message}`
-    );
-    const mailtoUrl = `mailto:${this.contactEmail}?subject=${subject}&body=${body}`;
+    const formData = this.contactForm.value as { name: string; email: string; phone?: string; message: string };
 
-    window.location.href = mailtoUrl;
-    this.isSubmitting.set(false);
-    this.submitSuccess.set(true);
-    this.contactForm.reset();
-
-    setTimeout(() => {
-      this.submitSuccess.set(false);
-    }, 5000);
+    this.contactService.submitContactForm(formData).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.submitSuccess.set(true);
+        this.contactForm.reset();
+        setTimeout(() => this.submitSuccess.set(false), 5000);
+      },
+      error: (err) => {
+        this.isSubmitting.set(false);
+        const message = err?.error?.message ?? err?.message ?? 'Failed to send message. Please try again or email us directly.';
+        this.submitError.set(message);
+      }
+    });
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {

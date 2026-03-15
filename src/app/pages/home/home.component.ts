@@ -1,19 +1,21 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
-import { HeroImageSliderComponent } from '../../shared/components/hero-image-slider/hero-image-slider.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, NavbarComponent, HeroImageSliderComponent, IconComponent, FooterComponent],
+  imports: [CommonModule, RouterLink, NavbarComponent, IconComponent, FooterComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+  private readonly seo = inject(SeoService);
+
   displayedManPower = signal(0);
   displayedClients = signal(0);
   displayedProjects = signal(0);
@@ -27,8 +29,32 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   private observer!: IntersectionObserver;
 
   ngOnInit(): void {
+    this.seo.setPageMeta({
+      title: 'Saflink | Saflink Group – MOM-Approved Scaffolding Services in Singapore',
+      description: 'Saflink (Saflink Group) provides certified scaffolding, access solutions and zero-accident services for commercial and industrial projects in Singapore.',
+      canonicalPath: '/',
+      ogType: 'website'
+    });
+    this.seo.setStructuredData(this.getOrganizationSchema());
     this.setupScrollAnimations();
     this.setupIntersectionObserver();
+  }
+
+  private getOrganizationSchema(): object {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Saflink Group',
+      alternateName: ['Saflink', 'Saflink Group'],
+      url: 'https://saflinkgroup.net',
+      description: 'Saflink (Saflink Group) – MOM-approved scaffolding and access solutions in Singapore.',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+65-6464-9020',
+        contactType: 'customer service',
+        areaServed: 'SG'
+      }
+    };
   }
 
   ngAfterViewInit(): void {

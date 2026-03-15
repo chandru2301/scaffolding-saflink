@@ -12,11 +12,10 @@ export class HeroImageSliderComponent implements OnInit, OnDestroy, AfterViewIni
   @ViewChild('sliderElement', { static: false }) sliderElement!: ElementRef<HTMLElement>;
   
   images: string[] = [
-    '/assets/bg/hm1.jpg',
-    '/assets/bg/hm2.jpg',
-    '/assets/bg/hm3.jpg',
-    '/assets/bg/hm4.jpg',
-    '/assets/bg/hm5.jpg'
+    '/assets/bg/hm2.webp',
+    '/assets/bg/hm3.webp',
+    '/assets/bg/hm4.webp',
+    '/assets/bg/hm5.webp'
   ];
 
   currentIndex = signal(0);

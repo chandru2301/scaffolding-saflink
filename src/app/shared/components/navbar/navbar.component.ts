@@ -34,7 +34,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   private routeSignal = signal<string>('');
 
   logoText: string = 'Saflink';
-  logoImageUrl: string = '/assets/saflink.png';
+  logoImageUrl: string = '/assets/saflink.webp';
   logoAltText: string = 'Saflink Group Logo';
 
   navigationLinks: NavigationLink[] = [

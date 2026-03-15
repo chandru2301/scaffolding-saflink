@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-image: url('/assets/bg/hm2.jpg');
+  background-image: url('/assets/bg/hm2.webp');
   background-size: cover;
   background-position: center;
   animation: slideImages 15s infinite;
@@ -34,11 +34,11 @@
 }
 
 @keyframes slideImages {
-  0%, 20% { background-image: url('/assets/bg/hm2.jpg'); }
-  20%, 40% { background-image: url('/assets/bg/hm3.jpg'); }
-  40%, 60% { background-image: url('/assets/bg/hm4.jpg'); }
-  60%, 80% { background-image: url('/assets/bg/hm5.jpg'); }
-  80%, 100% { background-image: url('/assets/bg/hm2.jpg'); }
+  0%, 20% { background-image: url('/assets/bg/hm2.webp'); }
+  20%, 40% { background-image: url('/assets/bg/hm3.webp'); }
+  40%, 60% { background-image: url('/assets/bg/hm4.webp'); }
+  60%, 80% { background-image: url('/assets/bg/hm5.webp'); }
+  80%, 100% { background-image: url('/assets/bg/hm2.webp'); }
 }
 
 .hero-background {

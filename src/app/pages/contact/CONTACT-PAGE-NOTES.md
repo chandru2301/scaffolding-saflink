@@ -1,53 +1,34 @@
 # Contact Page Configuration Notes
 
-## 📧 Backend Email API Configuration
+## 📧 EmailJS Configuration (Current)
 
-### Where the API is Called
+The contact form sends email via **EmailJS** (client-side, no backend required).
 
-The contact form submission is handled in:
-- **Service**: `src/app/shared/services/contact.service.ts`
-- **Method**: `submitContactForm()`
-- **Current API Endpoint**: `/api/contact` (line 20)
+### Where to Configure
 
-### How to Configure the Backend Endpoint
+- **File**: `src/app/pages/contact/contact.component.ts`
+- **Constant**: `EMAILJS_CONFIG` (near the top)
 
-1. **Update the API URL** in `contact.service.ts`:
-   ```typescript
-   private apiUrl = '/api/contact'; // Change this to your actual backend endpoint
-   ```
+### Replace These Values
 
-2. **Expected Request Format**:
-   ```json
-   {
-     "name": "John Doe",
-     "email": "john@example.com",
-     "phone": "+65 1234 5678",  // Optional
-     "message": "Your message here"
-   }
-   ```
+1. **serviceId**: Your EmailJS Service ID (e.g. `service_8f7vrrk`)
+2. **templateId**: Your EmailJS Template ID (replace `template_xxxxxxx`)
+3. **publicKey**: Your EmailJS Public Key (replace `YOUR_PUBLIC_KEY`)
 
-3. **Expected Response Format**:
-   ```json
-   {
-     "success": true,
-     "message": "Email sent successfully"
-   }
-   ```
+Get these from [EmailJS Dashboard](https://dashboard.emailjs.com).
 
-4. **Error Response Format**:
-   ```json
-   {
-     "success": false,
-     "message": "Error message here"
-   }
-   ```
+### Template Variables Sent
 
-### Backend Implementation Notes
+Your EmailJS template can use these variables:
 
-- The backend should handle sending the email to the configured recipient address
-- **DO NOT** hardcode email credentials in the frontend
-- The backend endpoint should validate the form data before sending
-- Consider implementing rate limiting to prevent spam
+| Variable     | Source  | Example        |
+|-------------|---------|----------------|
+| `{{from_name}}`  | Name    | John Doe       |
+| `{{from_email}}` | Email   | john@example.com |
+| `{{from_phone}}` | Phone   | +65 1234 5678  |
+| `{{message}}`    | Message | User's message |
+
+Create a template in EmailJS that uses these variable names (or adjust `templateParams` in `onSubmit()` to match your template).
 
 ---
 

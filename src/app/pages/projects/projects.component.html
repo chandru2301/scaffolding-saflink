@@ -92,65 +92,19 @@
             <app-icon type="certificate" [size]="16" color="var(--color-primary-orange)"></app-icon>
             PORTFOLIO
           </span>
-          <h2 class="section-title">Featured Projects</h2>
+          <h2 class="section-title">Recent Projects</h2>
           <p class="section-text">
-            From oil & gas to clean rooms and construction—see how we deliver safe, reliable access solutions.
+            A selection of our scaffolding and access solutions across Singapore and the region.
           </p>
         </div>
 
         <div class="projects-gallery">
           <div
-            class="project-card animate-on-scroll-trigger"
+            class="project-card project-card-image-only animate-on-scroll-trigger"
             *ngFor="let project of projects; let i = index"
             [style.--delay]="(i * 0.1) + 's'"
-            (click)="openProject(project)"
-            tabindex="0"
-            (keydown.enter)="openProject(project)"
           >
-            <div class="project-image" [style.background-image]="'url(' + project.imageUrl + ')'">
-              <div class="project-overlay">
-                <div class="project-overlay-content">
-                  <span class="project-type-badge">{{ project.type }}</span>
-                  <h3 class="project-title-overlay">{{ project.title }}</h3>
-                  <p class="project-desc-overlay">{{ project.description }}</p>
-                  <div class="project-meta-overlay">
-                    <span class="location">
-                      <app-icon type="location" [size]="14" color="currentColor"></app-icon>
-                      {{ project.location }}
-                    </span>
-                  </div>
-                  <button class="btn-view-project">
-                    View Project
-                    <app-icon type="arrow-right" [size]="16" color="currentColor"></app-icon>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="project-content">
-              <h3 class="project-title">{{ project.title }}</h3>
-              <div class="project-meta">
-                <span class="location">
-                  <app-icon type="location" [size]="14" color="currentColor"></app-icon>
-                  {{ project.location }}
-                </span>
-                <span class="separator">·</span>
-                <span class="type">{{ project.type }}</span>
-              </div>
-              <div class="project-compliance">
-                <div class="compliance-item" *ngIf="project.compliance.mom">
-                  <app-icon type="check" [size]="14" color="var(--color-primary-orange)"></app-icon>
-                  <span>MOM-Compliant</span>
-                </div>
-                <div class="compliance-item" *ngIf="project.compliance.certified">
-                  <app-icon type="check" [size]="14" color="var(--color-primary-orange)"></app-icon>
-                  <span>Certified Workforce</span>
-                </div>
-                <div class="compliance-item" *ngIf="project.compliance.safety">
-                  <app-icon type="check" [size]="14" color="var(--color-primary-orange)"></app-icon>
-                  <span>Safety Inspected</span>
-                </div>
-              </div>
-            </div>
+            <div class="project-image" [style.background-image]="'url(' + project.imageUrl + ')'" [attr.aria-label]="'Project ' + (i + 1)"></div>
           </div>
         </div>
 
@@ -182,7 +136,7 @@
         <div class="delivery-layout">
           <div class="delivery-image">
             <div class="image-wrapper geometric-crop">
-              <img src="/assets/bg/hm2.jpg" alt="Scaffolding project delivery" />
+              <img src="/assets/bg/hm2.webp" alt="Scaffolding project delivery" />
             </div>
           </div>
           <div class="delivery-text">
@@ -224,83 +178,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Project Modal -->
-    <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeProject()">
-      <div class="modal-container" (click)="$event.stopPropagation()">
-        <button class="modal-close" (click)="closeProject()">
-          <app-icon type="close" [size]="24" color="currentColor"></app-icon>
-        </button>
-        
-        <div class="modal-content" *ngIf="selectedProject">
-          <div class="modal-left">
-            <div class="modal-carousel">
-              <div class="modal-image" [style.background-image]="'url(' + getCurrentModalImage() + ')'"></div>
-              <ng-container *ngIf="getModalImages().length > 1">
-                <button type="button" class="carousel-btn carousel-prev" (click)="prevModalImage(); $event.stopPropagation()" aria-label="Previous image">
-                  <app-icon type="arrow-left" [size]="24" color="currentColor"></app-icon>
-                </button>
-                <button type="button" class="carousel-btn carousel-next" (click)="nextModalImage(); $event.stopPropagation()" aria-label="Next image">
-                  <app-icon type="arrow-right" [size]="24" color="currentColor"></app-icon>
-                </button>
-                <div class="carousel-dots">
-                  <button
-                    *ngFor="let img of getModalImages(); let i = index"
-                    type="button"
-                    class="carousel-dot"
-                    [class.active]="i === modalImageIndex"
-                    (click)="goToModalImage(i); $event.stopPropagation()"
-                    [attr.aria-label]="'Go to image ' + (i + 1)"
-                  ></button>
-                </div>
-              </ng-container>
-            </div>
-          </div>
-          
-          <div class="modal-right">
-            <h2 class="modal-title">{{ selectedProject.title }}</h2>
-            
-            <div class="modal-meta-row">
-              <div class="meta-item">
-                <span class="label">Location</span>
-                <span class="value">{{ selectedProject.location }}</span>
-              </div>
-              <div class="meta-item">
-                <span class="label">Type</span>
-                <span class="value">{{ selectedProject.type }}</span>
-              </div>
-            </div>
-
-            <div class="modal-section">
-              <h3>Overview</h3>
-              <p>{{ selectedProject.fullDescription }}</p>
-            </div>
-
-            <div class="modal-section" *ngIf="selectedProject.scope">
-              <h3>Scope of Work</h3>
-              <p>{{ selectedProject.scope }}</p>
-            </div>
-
-            <div class="modal-section" *ngIf="selectedProject.duration">
-              <h3>Duration</h3>
-              <p>{{ selectedProject.duration }}</p>
-            </div>
-            
-            <div class="modal-compliance">
-              <h3>Safety Compliance</h3>
-              <div class="compliance-tags">
-                <span class="tag" *ngIf="selectedProject.compliance.mom">
-                   <app-icon type="check" [size]="14" color="currentColor"></app-icon> MOM Compliant
-                </span>
-                <span class="tag" *ngIf="selectedProject.compliance.certified">
-                   <app-icon type="check" [size]="14" color="currentColor"></app-icon> Certified Workforce
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- CTA Section -->
     <section class="section cta-section">

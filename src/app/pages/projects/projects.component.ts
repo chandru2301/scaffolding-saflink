@@ -39,15 +39,12 @@ export interface Project {
 })
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   private observer!: IntersectionObserver;
-  selectedProject: Project | null = null;
-  isModalOpen = false;
-  modalImageIndex = 0;
 
   projects: Project[] = [
     {
       id: 1,
-      title: 'Industrial Access & Maintenance',
-      location: 'Jurong Island',
+      title: 'HDP',
+      location: '',
       type: 'Industrial',
       imageUrl: '/assets/saflink-proj/IMG_4013.JPG',
       images: [
@@ -57,7 +54,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         '/assets/saflink-proj/IMG_4013%20(3rd%20copy).JPG'
       ],
       description: 'Full scaffolding and access solutions for major industrial maintenance works.',
-      fullDescription: 'Comprehensive scaffolding solutions provided for a large-scale industrial maintenance project on Jurong Island. Our team ensured safe and efficient access for maintenance crews, strictly adhering to all safety protocols.',
+      fullDescription: 'Comprehensive scaffolding solutions provided for a large-scale industrial maintenance project. Our team ensured safe and efficient access for maintenance crews, strictly adhering to all safety protocols.',
       tags: ['Scaffolding', 'Safety'],
       compliance: { mom: true, certified: true, safety: true },
       duration: '6 Months',
@@ -65,8 +62,8 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       id: 2,
-      title: 'High-Rise Construction Support',
-      location: 'Marina Bay',
+      title: 'MPOCGT',
+      location: '',
       type: 'Construction',
       imageUrl: '/assets/saflink-proj/IMG_4014.JPG',
       images: [
@@ -76,7 +73,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         '/assets/saflink-proj/IMG_4014%20(3rd%20copy).JPG'
       ],
       description: 'Modular scaffolding systems for commercial and residential building projects.',
-      fullDescription: 'Supported the construction of a high-rise commercial building in Marina Bay with our modular scaffolding systems. Designed for speed and safety, our solutions facilitated rapid vertical progress.',
+      fullDescription: 'Supported the construction with our modular scaffolding systems. Designed for speed and safety, our solutions facilitated rapid vertical progress.',
       tags: ['Formwork', 'Modular'],
       compliance: { mom: true, certified: true, safety: true },
       duration: '12 Months',
@@ -84,27 +81,8 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       id: 3,
-      title: 'Refinery Access Solutions',
-      location: 'Tuas',
-      type: 'Oil & Gas',
-      imageUrl: '/assets/saflink-proj/IMG_4015.JPG',
-      images: [
-        '/assets/saflink-proj/IMG_4015.JPG',
-        '/assets/saflink-proj/IMG_4015%20(copy).JPG',
-        '/assets/saflink-proj/IMG_4015%20(another%20copy).JPG',
-        '/assets/saflink-proj/IMG_4015%20(3rd%20copy).JPG'
-      ],
-      description: 'Certified scaffolding and temporary works for petroleum industry clients.',
-      fullDescription: 'Delivered specialized access solutions for a refinery expansion project in Tuas. Our certified scaffolding designs met the stringent requirements of the oil and gas sector.',
-      tags: ['Certified', 'Compliant'],
-      compliance: { mom: true, certified: true, safety: true },
-      duration: '8 Months',
-      scope: 'Pipe rack access, vessel entry'
-    },
-    {
-      id: 4,
-      title: 'Pharmaceutical & Semiconductor',
-      location: 'Woodlands',
+      title: 'ECO',
+      location: '',
       type: 'Clean Room',
       imageUrl: '/assets/saflink-proj/IMG_4016.JPG',
       images: [
@@ -113,16 +91,16 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         '/assets/saflink-proj/IMG_4020.JPG'
       ],
       description: 'Contamination-free scaffolding for FAB and clean room environments.',
-      fullDescription: 'Provided clean room-compatible scaffolding for a pharmaceutical facility in Woodlands. We utilized non-shedding materials and strict contamination control procedures.',
+      fullDescription: 'Provided clean room-compatible scaffolding for a pharmaceutical facility. We utilized non-shedding materials and strict contamination control procedures.',
       tags: ['Clean Room', 'FAB'],
       compliance: { mom: true, certified: true, safety: true },
       duration: '4 Months',
       scope: 'Clean room access, equipment installation'
     },
     {
-      id: 5,
-      title: 'Infrastructure & Maintenance',
-      location: 'Island-wide',
+      id: 4,
+      title: 'EXXON',
+      location: '',
       type: 'Infrastructure',
       imageUrl: '/assets/saflink-proj/IMG_4017.JPG',
       images: [
@@ -131,16 +109,16 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         '/assets/saflink-proj/IMG_4022.JPG'
       ],
       description: 'Rapid-deploy scaffolding for infrastructure upgrades and repair works.',
-      fullDescription: 'Supported various infrastructure upgrade projects across Singapore with our rapid-deployment scaffolding teams. Ensuring minimal disruption to public services while maintaining high safety standards.',
+      fullDescription: 'Supported various infrastructure upgrade projects with our rapid-deployment scaffolding teams. Ensuring minimal disruption while maintaining high safety standards.',
       tags: ['Quick Setup', 'Reliable'],
       compliance: { mom: true, certified: true, safety: true },
       duration: 'Ongoing',
       scope: 'Bridge rendering, tunnel maintenance'
     },
     {
-      id: 6,
-      title: 'Multi-Sector Projects',
-      location: 'Various',
+      id: 5,
+      title: 'MPOCGT',
+      location: '',
       type: 'General',
       imageUrl: '/assets/saflink-proj/IMG_4018.JPG',
       images: [
@@ -169,49 +147,6 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.observer) {
       this.observer.disconnect();
-    }
-  }
-
-  openProject(project: Project): void {
-    this.selectedProject = project;
-    this.modalImageIndex = 0;
-    this.isModalOpen = true;
-    document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
-  }
-
-  closeProject(): void {
-    this.isModalOpen = false;
-    setTimeout(() => {
-      this.selectedProject = null;
-    }, 300); // Wait for fade out animation
-    document.body.style.overflow = '';
-  }
-
-  getModalImages(): string[] {
-    return this.selectedProject?.images ?? [];
-  }
-
-  getCurrentModalImage(): string {
-    const images = this.getModalImages();
-    return images[this.modalImageIndex] ?? '';
-  }
-
-  nextModalImage(): void {
-    const images = this.getModalImages();
-    if (images.length <= 1) return;
-    this.modalImageIndex = (this.modalImageIndex + 1) % images.length;
-  }
-
-  prevModalImage(): void {
-    const images = this.getModalImages();
-    if (images.length <= 1) return;
-    this.modalImageIndex = (this.modalImageIndex - 1 + images.length) % images.length;
-  }
-
-  goToModalImage(index: number): void {
-    const images = this.getModalImages();
-    if (index >= 0 && index < images.length) {
-      this.modalImageIndex = index;
     }
   }
 

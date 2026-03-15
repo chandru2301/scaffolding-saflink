@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap (replace with your production URL)
+Sitemap: https://saflinkgroup.net/sitemap.xml
+
+# Optional: block admin or non-public paths if you add them later
+# Disallow: /admin/
+# Disallow: /api/

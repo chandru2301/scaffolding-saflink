@@ -387,7 +387,7 @@
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
-  cursor: pointer;
+  cursor: default;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -399,19 +399,24 @@
     .project-image {
       transform: scale(1.05);
     }
-
-    .btn-view-project {
-      color: var(--color-primary-orange);
-      
-      app-icon {
-        transform: translateX(4px);
-      }
-    }
   }
 
   &:focus {
     outline: 2px solid var(--color-primary-orange);
     outline-offset: 2px;
+  }
+}
+
+/* Image-only card: image fills the card with consistent aspect ratio */
+.project-card-image-only {
+  .project-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 200px;
+
+    @media (max-width: 480px) {
+      min-height: 180px;
+    }
   }
 }
 

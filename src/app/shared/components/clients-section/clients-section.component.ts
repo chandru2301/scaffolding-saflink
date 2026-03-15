@@ -70,6 +70,9 @@ export class ClientsSectionComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
+  /** Display count for the "Trusted by X+ Clients" headline (actual logo count may differ). */
+  readonly displayClientCount = 100;
+
   getClientCount(): number {
     return this.clientsService.getClientCount();
   }
